@@ -205,15 +205,15 @@ The `settings.py` script loads these variables, verifies their presence, and pri
 
 ## Formulas & References
 
-| Concept                | Formula                                                                                                           | Reference                                    |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| **Constant Product**   | $x \times y = k$                                                                                                  | Uniswap V2 Invariant ([[docs.uniswap.org](https://docs.uniswap.org/contracts/v2/concepts/protocol-overview/how-uniswap-works?utm_source=chatgpt.com)][6]) |
-| **Amount Out**         | $\displaystyle \frac{\left(amount\_in\_with\_fee\right)\times reserve\_out}{reserve\_in + amount\_in\_with\_fee}$ | Uniswap Router Logic ([Medium][7])           |
-| **Price Before**       | $\displaystyle \frac{reserve\_out}{reserve\_in}$                                                                  | simulate\_swap code                          |
-| **Price After**        | $\displaystyle \frac{reserve\_out - amount\_out}{reserve\_in + amount\_in\_with\_fee}$                            | simulate\_swap code                          |
-| **Price Impact**       | $\frac{price\_before - price\_after}{price\_before}$                                                              | Uniswap Support ([[support.uniswap.org](https://support.uniswap.org/hc/en-us/articles/8671539602317-What-is-price-impact?utm_source=chatgpt.com)][8])   |
-| **Slippage Tolerance** | Difference between expected and executed price (e.g., 0.5% by default)                                            | Uniswap Support ([[support.uniswap.org](https://support.uniswap.org/hc/en-us/articles/8643879653261-How-to-change-slippage-on-the-Uniswap-Web-app?utm_source=chatgpt.com)][12])  |
-| **Front-Run Profit**   | $profit\_usdc = mev\_weth \times (usdc\_per\_weth\_after - usdc\_per\_weth\_before)\times (1 - fee\_percentage)$  | Custom MEV Logic                             |
+| Concept              | Formula                                                                                               | Reference                                                                                                                                           |
+|----------------------|-------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Constant Product** | `x * y = k`                                                                                           | Uniswap V2 Invariant ([docs.uniswap.org][1])                                                                                |
+| **Amount Out**       | `(amount_in_with_fee * reserve_out) / (reserve_in + amount_in_with_fee)`                              | Uniswap Router Logic ([Medium][2])                                                                                        |
+| **Price Before**     | `price_before = reserve_out / reserve_in`                                                             | `simulate_swap` code                                                                                                                                |
+| **Price After**      | `price_after = (reserve_out - amount_out) / (reserve_in + amount_in_with_fee)`                        | `simulate_swap` code                                                                                                                                |
+| **Price Impact**     | `(price_before - price_after) / price_before`                                                         | Uniswap Support ([support.uniswap.org][3])                                                                                |
+| **Slippage Tolerance** | Difference between expected and executed price (e.g., 0.5% by default)                                | Uniswap Support ([support.uniswap.org][4])                                                                               |
+| **Front-Run Profit** | `profit_usdc = mev_weth * (usdc_per_weth_after - usdc_per_weth_before) * (1 - fee_percentage)`         | Custom MEV Logic                                                                                                                                     |
 
 ---
 
