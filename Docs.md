@@ -54,18 +54,18 @@ Populate the following environment variables in your `.env` file:
 | Variable              | Description                                                                                                                    |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | `ACCOUNT_PRIVATE_KEY` | Your Ethereum account’s private key for signing transactions.                                                                  |
-| `QUICK_NODE_WSS_URL`  | [QuickNode](https://www.quicknode.com/guides/ethereum-development/getting-started/connecting-to-blockchains/how-to-connect-to-the-ethereum-network-using-python-with-web3py?utm_source=chatgpt.com) WebSocket endpoint (see QuickNode docs) ([QuickNode][1]).                                                            |
+| `QUICK_NODE_WSS_URL`  | [QuickNode](https://www.quicknode.com/guides/ethereum-development/getting-started/connecting-to-blockchains/how-to-connect-to-the-ethereum-network-using-python-with-web3py) WebSocket endpoint (see QuickNode docs) ([QuickNode][1]).                                                            |
 | `QUICK_NODE_HTTP_URL` | QuickNode HTTP/S endpoint.                                                                                                     |
 | `CHAIN_ID_NUMBER`     | Chain ID (e.g., Sepolia = 11155111).                                                                                           |
 | `ROUTER_ADDRESS`      | Uniswap V2 Router02 contract address.                                                                                          |
 | `USDC_TOKEN`          | USDC token contract address on the target network.                                                                             |
 | `WETH_TOKEN`          | WETH token contract address.                                                                                                   |
-| `GECKOTERMINAL_API`   | Base URL for GeckoTerminal’s Public API (e.g., `https://api.geckoterminal.com/api/v2/networks`). ([[GeckoTerminal API Docs](https://apiguide.geckoterminal.com/?utm_source=chatgpt.com)][2]) |
+| `GECKOTERMINAL_API`   | Base URL for GeckoTerminal’s Public API (e.g., `https://api.geckoterminal.com/api/v2/networks`). ([[GeckoTerminal API Docs](https://apiguide.geckoterminal.com/)][2]) |
 | `NETWORK`             | Network identifier used by GeckoTerminal (e.g., `sepolia-testnet`).                                                            |
 | `FACTORYV2`           | Uniswap V2 Factory contract address.                                                                                           |
 | `USDC_WETH_POOL`      | Pre-deployed Uniswap V2 pool address for USDC/WETH.                                                                            |
 
-The `settings.py` script loads these variables, verifies their presence, and prints a summary table using PrettyTable ([[GeeksforGeeks](https://www.geeksforgeeks.org/creating-tables-with-prettytable-library-python/?utm_source=chatgpt.com)][3]).
+The `settings.py` script loads these variables, verifies their presence, and prints a summary table using PrettyTable ([[GeeksforGeeks](https://www.geeksforgeeks.org/creating-tables-with-prettytable-library-python/)][3]).
 
 ---
 
@@ -73,8 +73,8 @@ The `settings.py` script loads these variables, verifies their presence, and pri
 
 1. **HTTP & WebSocket Connections**
 
-   * `establish_quicknode_http_connection.py` creates a `Web3(HTTPProvider)` client ([[Web3.py](https://web3py.readthedocs.io/en/v5/providers.html?utm_source=chatgpt.com)][4]).
-   * `establish_quicknode_websocket_connection.py` establishes an `AsyncWeb3(WebSocketProvider)` session for real-time mempool monitoring ([[Web3.py](https://web3py.readthedocs.io/en/stable/providers.html?utm_source=chatgpt.com)][5]).
+   * `establish_quicknode_http_connection.py` creates a `Web3(HTTPProvider)` client ([[Web3.py](https://web3py.readthedocs.io/en/v5/providers.html)][4]).
+   * `establish_quicknode_websocket_connection.py` establishes an `AsyncWeb3(WebSocketProvider)` session for real-time mempool monitoring ([[Web3.py](https://web3py.readthedocs.io/en/stable/providers.html)][5]).
 2. **Router Initialization**
 
    * `initialize_uniswap_router.py` loads the Uniswap V2 Router ABI and instantiates the contract at `ROUTER_CHECKSUM_ADDRESS`.
@@ -98,12 +98,12 @@ The `settings.py` script loads these variables, verifies their presence, and pri
 ### `establish_quicknode_http_connection.py`
 
 * **Function:** `establish_quicknode_http_connection()`
-* **Returns:** `Web3` instance connected via HTTPProvider ([[Web3.py](https://web3py.readthedocs.io/en/v5/providers.html?utm_source=chatgpt.com)][4]).
+* **Returns:** `Web3` instance connected via HTTPProvider ([[Web3.py](https://web3py.readthedocs.io/en/v5/providers.html)][4]).
 
 ### `establish_quicknode_websocket_connection.py`
 
 * **Function:** `establish_quicknode_websocket_connection()`
-* **Returns:** `AsyncWeb3` instance with a `socket` interface for subscriptions ([[Web3.py](https://web3py.readthedocs.io/en/stable/providers.html?utm_source=chatgpt.com)][5]).
+* **Returns:** `AsyncWeb3` instance with a `socket` interface for subscriptions ([[Web3.py](https://web3py.readthedocs.io/en/stable/providers.html)][5]).
 
 ### `initialize_uniswap_router.py`
 
@@ -118,7 +118,7 @@ The `settings.py` script loads these variables, verifies their presence, and pri
   * `get_liquidity_and_price(web3, pair_token)`: computes:
 
     * `reserve_usdc`, `reserve_weth` (raw ints)
-    * `price_weth_in_usdc = (reserve_usdc/10**18)/(reserve_weth/10**18)` ([[docs.uniswap.org](https://docs.uniswap.org/contracts/v2/concepts/protocol-overview/how-uniswap-works?utm_source=chatgpt.com)][6])
+    * `price_weth_in_usdc = (reserve_usdc/10**18)/(reserve_weth/10**18)` ([[docs.uniswap.org](https://docs.uniswap.org/contracts/v2/concepts/protocol-overview/how-uniswap-works)][6])
     * `price_usdc_in_weth = 1/price_weth_in_usdc`
     * Fetches mainnet USDC price via GeckoTerminal.
 
@@ -141,8 +141,8 @@ The `settings.py` script loads these variables, verifies their presence, and pri
     ```
   * **References:**
 
-    * Constant-product invariant `x * y = k` ([[docs.uniswap.org](https://docs.uniswap.org/contracts/v2/concepts/protocol-overview/how-uniswap-works?utm_source=chatgpt.com)][6]), ([[Medium](https://medium.com/%40tomarpari90/constant-product-automated-market-maker-everything-you-need-to-know-5bfeb0251ef2?utm_source=chatgpt.com)][7])
-    * Price impact definition ([[support.uniswap.org](https://support.uniswap.org/hc/en-us/articles/8671539602317-What-is-price-impact?utm_source=chatgpt.com)][8])
+    * Constant-product invariant `x * y = k` ([[docs.uniswap.org](https://docs.uniswap.org/contracts/v2/concepts/protocol-overview/how-uniswap-works)][6]), ([[Medium](https://medium.com/%40tomarpari90/constant-product-automated-market-maker-everything-you-need-to-know-5bfeb0251ef2)][7])
+    * Price impact definition ([[support.uniswap.org](https://support.uniswap.org/hc/en-us/articles/8671539602317-What-is-price-impact)][8])
 
 * **`simulate_front_run_profit(reserve_usdc, reserve_weth, victim_amount_usdc, mev_amount_usdc, fee, fee_percentage)`**
 
@@ -154,7 +154,7 @@ The `settings.py` script loads these variables, verifies their presence, and pri
 
 * **`slippage_trigger(web3_http, router, transaction)`**
 
-  * Decodes swap params (`decode_function_input`) ([[Web3.py](https://web3py.readthedocs.io/en/v5/contracts.html?utm_source=chatgpt.com)][9])
+  * Decodes swap params (`decode_function_input`) ([[Web3.py](https://web3py.readthedocs.io/en/v5/contracts.html)][9])
   * Prints swap details and calls `simulate_swap`, `max_input_for_slippage`, and `simulate_front_run_profit`.
 
 ---
@@ -169,7 +169,7 @@ The `settings.py` script loads these variables, verifies their presence, and pri
 ### `get_transaction_gas_price.py`
 
 * **Function:** `get_transaction_gas_price(transaction)`
-* **Returns:** `transaction.get("gasPrice") or transaction["maxFeePerGas"]` ([[eth-utils.readthedocs.io](https://eth-utils.readthedocs.io/en/stable/utilities.html?utm_source=chatgpt.com)][10]).
+* **Returns:** `transaction.get("gasPrice") or transaction["maxFeePerGas"]` ([[eth-utils.readthedocs.io](https://eth-utils.readthedocs.io/en/stable/utilities.html)][10]).
 
 ---
 
@@ -180,7 +180,7 @@ The `settings.py` script loads these variables, verifies their presence, and pri
 * Initializes HTTP/WebSocket connections and router.
 * Spawns `track_mempool` listener (up to 20 swaps or 60 s).
 * After subscription ready, executes 3 random test swaps via `execute_swap`.
-* Sorts captured swaps by gas price and displays them in a PrettyTable ([[GeeksforGeeks](https://www.geeksforgeeks.org/creating-tables-with-prettytable-library-python/?utm_source=chatgpt.com)][3]).
+* Sorts captured swaps by gas price and displays them in a PrettyTable ([[GeeksforGeeks](https://www.geeksforgeeks.org/creating-tables-with-prettytable-library-python/)][3]).
 * Saves results to `output/swaps.json`.
 
 ### `execute_swap.py`
@@ -190,7 +190,7 @@ The `settings.py` script loads these variables, verifies their presence, and pri
 
   1. Compute `deadline = now + 900 s`.
   2. Fetch `nonce` and addresses (`WETH_TOKEN`, `USDC_TOKEN`).
-  3. Calculate `amounts_out = router.functions.getAmountsOut(...)` ([[docs.uniswap.org](https://docs.uniswap.org/contracts/v2/reference/smart-contracts/router-02?utm_source=chatgpt.com)][11]).
+  3. Calculate `amounts_out = router.functions.getAmountsOut(...)` ([[docs.uniswap.org](https://docs.uniswap.org/contracts/v2/reference/smart-contracts/router-02)][11]).
   4. Determine `min_amount_out = amounts_out[-1] * 0.99`.
   5. Estimate gas, set `maxPriorityFeePerGas = 2 gwei`, `maxFeePerGas = baseFee + tip`.
   6. Build and sign `swapExactETHForTokens` txn, then `send_raw_transaction`.
@@ -228,15 +228,15 @@ Please adhere to existing coding conventions, include unit tests for new functio
 
 ---
 
-[1]: https://www.quicknode.com/guides/ethereum-development/getting-started/connecting-to-blockchains/how-to-connect-to-the-ethereum-network-using-python-with-web3py?utm_source=chatgpt.com "How to connect to the Ethereum network using Python with Web3.py"
-[2]: https://apiguide.geckoterminal.com/?utm_source=chatgpt.com "GeckoTerminal API Docs: Introduction | Introduction"
-[3]: https://www.geeksforgeeks.org/creating-tables-with-prettytable-library-python/?utm_source=chatgpt.com "Creating Tables with PrettyTable Library – Python | GeeksforGeeks"
-[4]: https://web3py.readthedocs.io/en/v5/providers.html?utm_source=chatgpt.com "Providers — Web3.py 5.31.4 documentation"
-[5]: https://web3py.readthedocs.io/en/stable/providers.html?utm_source=chatgpt.com "Providers — web3.py 7.11.0 documentation"
-[6]: https://docs.uniswap.org/contracts/v2/concepts/protocol-overview/how-uniswap-works?utm_source=chatgpt.com "How Uniswap works"
-[7]: https://medium.com/%40tomarpari90/constant-product-automated-market-maker-everything-you-need-to-know-5bfeb0251ef2?utm_source=chatgpt.com "Constant Product Automated Market Maker: Everything you need to ..."
-[8]: https://support.uniswap.org/hc/en-us/articles/8671539602317-What-is-price-impact?utm_source=chatgpt.com "What is price impact? - Uniswap Labs"
-[9]: https://web3py.readthedocs.io/en/v5/contracts.html?utm_source=chatgpt.com "Contracts — Web3.py 5.31.4 documentation"
-[10]: https://eth-utils.readthedocs.io/en/stable/utilities.html?utm_source=chatgpt.com "eth_utils - eth-utils - Read the Docs"
-[11]: https://docs.uniswap.org/contracts/v2/reference/smart-contracts/router-02?utm_source=chatgpt.com "Router02 - Uniswap Docs"
-[12]: https://support.uniswap.org/hc/en-us/articles/8643879653261-How-to-change-slippage-on-the-Uniswap-Web-app?utm_source=chatgpt.com "How to change slippage on the Uniswap Web app"
+[1]: https://www.quicknode.com/guides/ethereum-development/getting-started/connecting-to-blockchains/how-to-connect-to-the-ethereum-network-using-python-with-web3py "How to connect to the Ethereum network using Python with Web3.py"
+[2]: https://apiguide.geckoterminal.com/ "GeckoTerminal API Docs: Introduction | Introduction"
+[3]: https://www.geeksforgeeks.org/creating-tables-with-prettytable-library-python/ "Creating Tables with PrettyTable Library – Python | GeeksforGeeks"
+[4]: https://web3py.readthedocs.io/en/v5/providers.html "Providers — Web3.py 5.31.4 documentation"
+[5]: https://web3py.readthedocs.io/en/stable/providers.html "Providers — web3.py 7.11.0 documentation"
+[6]: https://docs.uniswap.org/contracts/v2/concepts/protocol-overview/how-uniswap-works "How Uniswap works"
+[7]: https://medium.com/%40tomarpari90/constant-product-automated-market-maker-everything-you-need-to-know-5bfeb0251ef2 "Constant Product Automated Market Maker: Everything you need to ..."
+[8]: https://support.uniswap.org/hc/en-us/articles/8671539602317-What-is-price-impact "What is price impact? - Uniswap Labs"
+[9]: https://web3py.readthedocs.io/en/v5/contracts.html "Contracts — Web3.py 5.31.4 documentation"
+[10]: https://eth-utils.readthedocs.io/en/stable/utilities.html "eth_utils - eth-utils - Read the Docs"
+[11]: https://docs.uniswap.org/contracts/v2/reference/smart-contracts/router-02 "Router02 - Uniswap Docs"
+[12]: https://support.uniswap.org/hc/en-us/articles/8643879653261-How-to-change-slippage-on-the-Uniswap-Web-app "How to change slippage on the Uniswap Web app"
